@@ -25,7 +25,7 @@ small{margin-top:16px}
 
 .shuffle{margin-left:auto;color:var(--r);text-decoration:underline;text-underline-offset:4px}
 .grid{display:block;columns:3;column-gap:3vw;padding:2vw 1vw}
-.grid.birds{columns:2}.engineering .snapshot img{background:#f3f3f1}.engineering .snapshot small{display:grid;grid-template-columns:1fr auto;line-height:1.25}
+.engineering .snapshot img{background:#f3f3f1}.engineering .snapshot small{display:grid;grid-template-columns:1fr auto;line-height:1.25}
 .snapshot{display:inline-block;vertical-align:top;break-inside:avoid;margin:10px 1% clamp(38px,4vw,80px);padding:clamp(10px,1vw,20px);background:#fff;transform:rotate(var(--tilt));box-shadow:0 0 0 1px #1916270d,0 2px 4px #19162718,0 10px 22px -8px #19162733;transition:transform .25s}
 .snapshot:nth-child(3n+2){margin-top:2.6vw}
 .grid .snapshot img{aspect-ratio:auto;height:auto}
@@ -61,7 +61,7 @@ main:has(.resume) h2{margin:0;font-size:min(5vw,7dvh)}
 .filters{margin-bottom:1.5dvh;font-size:.94rem}
 .grid{--count:4;columns:var(--count);column-gap:2vw;padding:12px .5vw}
 .grid.engineering{grid-template-columns:repeat(var(--count),minmax(0,1fr))}
-.grid.birds{columns:3;max-width:1120px;margin:auto}
+
 .snapshot{padding:clamp(6px,.7vw,11px);margin:6px 1% 1.8vw}
 .snapshot:nth-child(3n+2){margin-top:1.2vw}
 .snapshot small{font-size:.9rem;gap:4px 8px;margin:9px 2px 2px;overflow-wrap:anywhere}
@@ -72,7 +72,7 @@ main:has(.resume) h2{margin:0;font-size:min(5vw,7dvh)}
  header{gap:8px;font-size:.875rem}#sections{display:contents}
  footer,.pair small{font-size:.8rem}
  .grid{--count:2;column-gap:4vw;padding-inline:1vw}
- .grid.birds{columns:2}
+
  .snapshot small{font-size:.82rem}
  .engineering .snapshot small{display:flex;flex-wrap:wrap}
  .snapshot{margin-bottom:20px}
@@ -112,4 +112,4 @@ header{position:relative;z-index:2;white-space:nowrap}
 <main></main>
 <footer id=contact><a href="mailto:zack.chen@uwaterloo.ca">zack.chen@uwaterloo.ca</a><a href="https://www.linkedin.com/in/zackchenuw/">LinkedIn</a></footer>
 <dialog aria-label="Work viewer"><nav><button onclick="move(-1)">Previous</button><span></span><button onclick="move(1)">Next</button><button onclick="viewer.close()">Close ×</button></nav><div class="print"><img alt=""></div><article></article></dialog>
-<script src="data.js"></script><script src="app.js"></script></html>
+<script src="data.js?v=birds78"></script><script src="app.js?v=birds78"></script></html>

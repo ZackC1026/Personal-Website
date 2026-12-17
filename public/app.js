@@ -19,10 +19,12 @@ function scatter(){
 }
 function drawPrints(){
  const gallery=main.querySelector('.grid')
- gallery.innerHTML=list.map(([file,title,place],i)=>{
+ gallery.innerHTML=list.map(([file,title,place,details,w,h],i)=>{
    const angle=eng?[-1.4,1.1,-.8,1.2,-1.5,.9][i%6]:(i%2?1:-1)*(1+Math.random()*2.2)
    const width=eng?100:90+Math.random()*8
-   return '<button class="snapshot" style="--tilt:'+angle+'deg;width:'+width+'%" onclick="show('+i+')"><img src="'+imagePath(file)+'" alt=""><small>'+title+'<span>'+(eng?place:place.split(', ').slice(-2).join(', '))+'</span></small></button>'
+   const size=w&&h?' width="'+w+'" height="'+h+'" loading="lazy" decoding="async"':''
+   const caption=place?'<span>'+(eng?place:place.split(', ').slice(-2).join(', '))+'</span>':''
+   return '<button class="snapshot" style="--tilt:'+angle+'deg;width:'+width+'%" onclick="show('+i+')"><img src="'+imagePath(file)+'"'+size+' alt=""><small>'+title+caption+'</small></button>'
  }).join('')
 }
 function render(){
@@ -38,7 +40,7 @@ main.innerHTML='<h2>Experience</h2><div class="resumeTools"><a href="Zack_Chen_R
 }
 else if(!eng&&!photo)home()
 else{
-list=eng?orderedProjects:page==='birds'?photos.slice(0,3):page==='flowers'?photos.slice(3):photos.slice()
+list=eng?orderedProjects:page==='birds'?birdPhotos.slice():page==='flowers'?flowerPhotos.slice():[...birdPhotos,...flowerPhotos]
 main.innerHTML='<h2>'+(eng?'Engineering':'Photography')+'</h2><div class="filters">'+(eng?'<a href="https://docs.google.com/document/d/1cjarATqfdeBMlyrC_wjG3ItjF4LHCx7yvUqeIvClDrw/edit?usp=sharing">Full engineering portfolio</a>':['All','Birds','Flowers'].map((t,i)=>{let id=i?t.toLowerCase():'photography';return '<a href="#'+id+'" aria-current="'+(page===id)+'">'+t+'</a>'}).join(''))+'</div><div class="grid '+page+'"></div>'
 if(eng){
  drawPrints()
@@ -59,7 +61,7 @@ index=i;const [file,title,info,details]=list[i],img=viewer.querySelector('img')
 img.src=imagePath(file);img.alt=title
 viewer.querySelector('span').textContent=(i+1)+' / '+list.length
 const article=viewer.querySelector('article')
-article.innerHTML='<p>'+title+'</p>'+info+(eng?'<ul>'+details.map(d=>'<li>'+d+'</li>').join('')+'</ul>':' · '+details)
+article.innerHTML='<p>'+title+'</p>'+(eng?info+'<ul>'+details.map(d=>'<li>'+d+'</li>').join('')+'</ul>':[info,details].filter(Boolean).join(' · '))
 article.scrollTop=0
 if(!viewer.open)viewer.showModal()
 }
