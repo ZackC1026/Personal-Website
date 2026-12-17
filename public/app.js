@@ -52,7 +52,7 @@ else{
 window.scrollTo(0,0)
 }
 function home(){
-main.innerHTML='<div class="intro"><h1>Zack Chen</h1><p>Avid birder, electrical engineering student on the side</p></div><div class="pair">'+['Engineering','Photography'].map((title,i)=>'<a href="#'+title.toLowerCase()+'"><div class="row">'+title+'</div>'+frame(i?photos[0]:projects[0])+'<small>'+(i?'Juvenile red-tailed hawk<span>Waterloo, ON</span>':'BMS analog front end<span>PCB design</span>')+'</small></a>').join('')+'</div>'
+main.innerHTML='<div class="intro"><h1>Zack Chen</h1><p>Avid birder,<br>electrical&nbsp;engineering student on the side</p></div><div class="pair">'+['Engineering','Photography'].map((title,i)=>'<a href="#'+title.toLowerCase()+'"><div class="row">'+title+'</div>'+frame(i?photos[0]:projects[0])+'<small>'+(i?'Juvenile red-tailed hawk<span>Waterloo, ON</span>':'BMS analog front end<span>PCB design</span>')+'</small></a>').join('')+'</div>'
 }
 function show(i){
 index=i;const [file,title,info,details]=list[i],img=viewer.querySelector('img')
