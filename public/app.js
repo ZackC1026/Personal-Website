@@ -10,19 +10,23 @@ const printSizes=new ResizeObserver(entries=>{
 })
 const priority=['BMSAFE','HORNDRIVER','BOOST']
 const orderedProjects=[...priority.map(id=>projects.find(([file])=>file===id)),...projects.filter(([file])=>!priority.includes(file))]
+// Keep each gallery's order when navigating away and back.
+const galleryOrders=new Map()
 function scatter(){
  for(let i=list.length-1;i>0;i--){
    const j=Math.floor(Math.random()*(i+1))
    ;[list[i],list[j]]=[list[j],list[i]]
  }
+ galleryOrders.set(location.hash,list.slice())
  drawPrints()
 }
 function drawPrints(){
  const gallery=main.querySelector('.grid')
  gallery.innerHTML=list.map(([file,title,place,details,w,h],i)=>{
-   const angle=eng?[-1.4,1.1,-.8,1.2,-1.5,.9][i%6]:(i%2?1:-1)*(1+Math.random()*2.2)
-   const width=eng?100:90+Math.random()*8
-   const size=w&&h?' width="'+w+'" height="'+h+'" loading="lazy" decoding="async"':''
+   const variation=[.28,.83,.42,.08,.75,.16,.51,.93,.35,.62][i%10]
+   const angle=eng?[-1.4,1.1,-.8,1.2,-1.5,.9][i%6]:(i%2?1:-1)*(1+variation*2.2)
+   const width=eng?100:90+variation*8
+   const size=w&&h?' width="'+w+'" height="'+h+'" style="aspect-ratio:'+w+'/'+h+'" loading="lazy" decoding="async"':''
    const caption=!eng&&place?'<span>'+place.split(', ').slice(-2).join(', ')+'</span>':''
    return '<button class="snapshot" style="--tilt:'+angle+'deg;width:'+width+'%" onclick="show('+i+')"><img src="'+imagePath(file)+'"'+size+' alt=""><small>'+title+caption+'</small></button>'
  }).join('')
@@ -49,7 +53,15 @@ if(eng){
 else if(page==='review')drawPrints()
 else{
  main.querySelector('.filters').insertAdjacentHTML('beforeend','<button class="shuffle" onclick="scatter()">Shuffle</button>')
- scatter()
+ if(!galleryOrders.has(location.hash)){
+   // Mix birds and flowers once in a repeatable order.
+   let seed=471
+   const mix=()=>{seed=(Math.imul(1664525,seed)+1013904223)>>>0;return seed/4294967296}
+   list=list.map(item=>({item,key:mix()})).sort((a,b)=>a.key-b.key).map(entry=>entry.item)
+   galleryOrders.set(location.hash,list)
+ }
+ list=galleryOrders.get(location.hash)
+ drawPrints()
 }
 }
 window.scrollTo(0,0)
