@@ -69,3 +69,14 @@ let x
 viewer.querySelector('img').ontouchstart=e=>x=e.touches[0].clientX
 viewer.querySelector('img').ontouchend=e=>{let dx=x-e.changedTouches[0].clientX;if(Math.abs(dx)>60)move(Math.sign(dx))}
 window.onhashchange=render;render()
+
+const menu=document.querySelector('#menu')
+function closeMenu(){menu.setAttribute('aria-expanded','false')}
+menu.onclick=()=>menu.setAttribute('aria-expanded',String(menu.getAttribute('aria-expanded')!=='true'))
+document.addEventListener('click',event=>{if(!menu.contains(event.target))closeMenu()})
+document.addEventListener('focusin',event=>{if(!event.target.closest('header'))closeMenu()})
+document.addEventListener('keydown',event=>{
+ if(event.key==='Escape'&&menu.getAttribute('aria-expanded')==='true'){closeMenu();menu.focus()}
+})
+window.addEventListener('hashchange',closeMenu)
+window.matchMedia('(max-width:480px)').addEventListener('change',closeMenu)

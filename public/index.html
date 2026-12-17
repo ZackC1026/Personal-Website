@@ -21,7 +21,7 @@ small{margin-top:16px}
 .resume{display:block;width:min(100%,940px);margin:0 auto;box-shadow:0 0 0 1px #19162717,0 5px 18px #19162712;cursor:zoom-in}
 .resumeTools{display:flex;gap:24px;margin-bottom:24px;color:var(--r)}
 .resumeTools a:hover{text-decoration:underline}
-@media(max-width:730px){header{height:auto;padding:16px 0;display:grid;grid-template-columns:1fr auto;gap:16px}header nav{grid-area:2/1/3/3;justify-content:space-between;gap:4px}}
+
 
 .shuffle{margin-left:auto;color:var(--r);text-decoration:underline;text-underline-offset:4px}
 .grid{display:block;columns:3;column-gap:3vw;padding:2vw 1vw}
@@ -69,7 +69,7 @@ main:has(.resume) h2{margin:0;font-size:min(5vw,7dvh)}
 @media(min-width:1550px){.grid{--count:5}}
 @media(max-width:1050px){.grid{--count:3}}
 @media(max-width:730px){
- header{height:auto;padding:10px 0;gap:9px;font-size:.875rem}
+ header{gap:8px;font-size:.875rem}#sections{display:contents}
  footer,.pair small{font-size:.8rem}
  .grid{--count:2;column-gap:4vw;padding-inline:1vw}
  .grid.birds{columns:2}
@@ -97,8 +97,18 @@ main:has(.resume) h2{margin:0;font-size:min(5vw,7dvh)}
  .pair small{display:none}
  footer{padding:6px 0}
 }
+
+header{position:relative;z-index:2;white-space:nowrap}
+#menu{display:none;font-weight:600;letter-spacing:inherit;padding:10px 14px}
+@media(max-width:480px){
+ #menu{display:block}
+ #sections{display:none;position:absolute;top:100%;left:-4vw;right:-4vw;background:#fafaf8;border-block:1px solid #181818;padding:0 4vw;justify-content:space-between;gap:4px;box-shadow:0 6px 10px #0001}
+ #sections a{padding:15px 0}
+ #menu[aria-expanded=true]{color:var(--r)}
+ #menu[aria-expanded=true]+#sections{display:flex}
+}
 </style>
-<header><a href="#home">Home</a><nav><a href="#engineering">Engineering</a><a href="#photography">Photography</a><a href="#experience">Experience</a></nav><a href="#contact">Contact</a></header>
+<header><a href="#home">Home</a><button id="menu" aria-expanded="false" aria-controls="sections">Menu</button><nav id="sections"><a href="#engineering">Engineering</a><a href="#photography">Photography</a><a href="#experience">Experience</a></nav><a href="#contact">Contact</a></header>
 <main></main>
 <footer id=contact><a href="mailto:zack.chen@uwaterloo.ca">zack.chen@uwaterloo.ca</a><a href="https://www.linkedin.com/in/zackchenuw/">LinkedIn</a></footer>
 <dialog aria-label="Work viewer"><nav><button onclick="move(-1)">Previous</button><span></span><button onclick="move(1)">Next</button><button onclick="viewer.close()">Close ×</button></nav><div class="print"><img alt=""></div><article></article></dialog>
