@@ -1,32 +1,12 @@
-# Zack's Portfolio
+# Zack Chen
 
-Welcome to my personal portfolio website!
+Electrical engineering projects and bird and flower photography.
 
-## Technologies
+Serve the public directory locally with any static web server. Vercel uses vercel.json to serve the same directory without a build step.
 
-This project is built with:
+- public/index.html contains the document and styles.
+- public/app.js handles navigation, gallery layout and the image viewer.
+- public/data.js contains project and photo captions.
+- public/images contains optimized photos and the résumé preview.
 
-- Vite
-- TypeScript
-- React
-- shadcn-ui
-- Tailwind CSS
-
-## Getting Started
-
-To run this project locally:
-
-1.  Clone the repository
-2.  Install dependencies:
-    ```sh
-    npm install
-    # or
-    bun install
-    ```
-3.  Start the development server:
-    ```sh
-    npm run dev
-    # or
-    bun run dev
-    ```
-
+Update the résumé PDF and its preview image together.
