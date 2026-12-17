@@ -23,7 +23,7 @@ function drawPrints(){
    const angle=eng?[-1.4,1.1,-.8,1.2,-1.5,.9][i%6]:(i%2?1:-1)*(1+Math.random()*2.2)
    const width=eng?100:90+Math.random()*8
    const size=w&&h?' width="'+w+'" height="'+h+'" loading="lazy" decoding="async"':''
-   const caption=place?'<span>'+(eng?place:place.split(', ').slice(-2).join(', '))+'</span>':''
+   const caption=!eng&&place?'<span>'+place.split(', ').slice(-2).join(', ')+'</span>':''
    return '<button class="snapshot" style="--tilt:'+angle+'deg;width:'+width+'%" onclick="show('+i+')"><img src="'+imagePath(file)+'"'+size+' alt=""><small>'+title+caption+'</small></button>'
  }).join('')
 }
@@ -33,19 +33,20 @@ if(page==='contact'){if(!main.innerHTML)home();document.querySelector('footer').
 printSizes.disconnect()
 if(viewer.open)viewer.close()
 eng=page==='engineering'
-const photo=['photography','birds','flowers'].includes(page)
+const photo=['photography','birds','flowers','review'].includes(page)
 document.querySelectorAll('header nav a').forEach(a=>a.setAttribute('aria-current',a.hash==='#'+(photo?'photography':page)))
 if(page==='experience'){
 main.innerHTML='<h2>Experience</h2><div class="resumeTools"><a href="Zack_Chen_Resume.pdf" target="_blank" rel="noopener">Open PDF</a><a href="Zack_Chen_Resume.pdf" download>Download résumé</a></div><a class="resume" href="Zack_Chen_Resume.pdf" target="_blank" rel="noopener"><img src="images/resume.webp" alt="Zack Chen’s résumé — open the full PDF in a new tab"></a>'
 }
 else if(!eng&&!photo)home()
 else{
-list=eng?orderedProjects:page==='birds'?birdPhotos.slice():page==='flowers'?flowerPhotos.slice():[...birdPhotos,...flowerPhotos]
-main.innerHTML='<h2>'+(eng?'Engineering':'Photography')+'</h2><div class="filters">'+(eng?'<a href="https://docs.google.com/document/d/1cjarATqfdeBMlyrC_wjG3ItjF4LHCx7yvUqeIvClDrw/edit?usp=sharing">Full engineering portfolio</a>':['All','Birds','Flowers'].map((t,i)=>{let id=i?t.toLowerCase():'photography';return '<a href="#'+id+'" aria-current="'+(page===id)+'">'+t+'</a>'}).join(''))+'</div><div class="grid '+page+'"></div>'
+list=page==='review'?birdPhotos.filter(row=>row[1]==='Unidentified'):eng?orderedProjects:page==='birds'?birdPhotos.slice():page==='flowers'?flowerPhotos.slice():[...birdPhotos,...flowerPhotos]
+main.innerHTML='<h2>'+(eng?'Engineering':'Photography')+'</h2><div class="filters">'+(eng?'<a href="https://docs.google.com/document/d/1cjarATqfdeBMlyrC_wjG3ItjF4LHCx7yvUqeIvClDrw/edit?usp=sharing">Full engineering portfolio</a>':(page==='review'?['All','Birds','Flowers','Review']:['All','Birds','Flowers']).map((t,i)=>{let id=i?t.toLowerCase():'photography';return '<a href="#'+id+'" aria-current="'+(page===id)+'">'+t+'</a>'}).join(''))+'</div><div class="grid '+page+'"></div>'
 if(eng){
  drawPrints()
  main.querySelectorAll('.snapshot').forEach(card=>printSizes.observe(card))
 }
+else if(page==='review')drawPrints()
 else{
  main.querySelector('.filters').insertAdjacentHTML('beforeend','<button class="shuffle" onclick="scatter()">Shuffle</button>')
  scatter()
@@ -54,14 +55,14 @@ else{
 window.scrollTo(0,0)
 }
 function home(){
-main.innerHTML='<div class="intro"><h1>Zack Chen</h1><p>Avid birder,<br>electrical&nbsp;engineering student on the side</p></div><div class="pair">'+['Engineering','Photography'].map((title,i)=>'<a href="#'+title.toLowerCase()+'"><div class="row">'+title+'</div>'+frame(i?photos[0]:projects[0])+'<small>'+(i?'Juvenile red-tailed hawk<span>Waterloo, ON</span>':'BMS analog front end<span>PCB design</span>')+'</small></a>').join('')+'</div>'
+main.innerHTML='<div class="intro"><h1>Zack Chen</h1><p>Avid birder,<br>electrical&nbsp;engineering student on the side</p></div><div class="pair">'+['Engineering','Photography'].map((title,i)=>'<a href="#'+title.toLowerCase()+'"><div class="row">'+title+'</div>'+frame(i?photos[0]:projects[0])+'<small>'+(i?'Red-tailed Hawk<span>Waterloo, ON</span>':'BMS analog front end<span>PCB design</span>')+'</small></a>').join('')+'</div>'
 }
 function show(i){
 index=i;const [file,title,info,details]=list[i],img=viewer.querySelector('img')
 img.src=imagePath(file);img.alt=title
 viewer.querySelector('span').textContent=(i+1)+' / '+list.length
 const article=viewer.querySelector('article')
-article.innerHTML='<p>'+title+'</p>'+(eng?info+'<ul>'+details.map(d=>'<li>'+d+'</li>').join('')+'</ul>':[info,details].filter(Boolean).join(' · '))
+article.innerHTML='<p>'+title+'</p>'+(eng?info+'<ul>'+details.map(d=>'<li>'+d+'</li>').join('')+'</ul>':[info,details,title==='Unidentified'?file:''].filter(Boolean).join(' · '))
 article.scrollTop=0
 if(!viewer.open)viewer.showModal()
 }
