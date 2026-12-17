@@ -37,7 +37,66 @@ small{margin-top:16px}
 @media(prefers-reduced-motion:reduce){.snapshot{transition:none}}
 .grid.engineering{display:grid;columns:auto;grid-auto-rows:4px;row-gap:0}
 .engineering .snapshot{margin:0;min-width:0}
-.intro{row-gap:clamp(21px,2.7vw,54px);padding-bottom:clamp(32px,3.8vw,80px)}.intro p{font-size:clamp(1.2rem,2.2vw,2.8rem);text-wrap:balance;line-height:1.25}
+header{height:clamp(46px,7dvh,68px);font-size:.94rem}
+footer{margin-top:2rem;padding:clamp(10px,1.8dvh,20px) 0;font-size:.9rem;gap:8px}
+footer:target a{color:var(--r);text-decoration:underline}
+body:has(.intro,.resume){display:grid;height:100dvh;grid-template-rows:auto minmax(0,1fr) auto}
+body:has(.intro,.resume) footer{margin:0}
+main:has(.intro){display:grid;grid-template-rows:auto minmax(0,1fr);padding-bottom:3dvh;width:min(100%,147dvh);margin:auto;height:100%;min-height:0}
+.intro{padding:3.8dvh 0;grid-template-columns:1fr auto;gap:16px;align-items:center}
+h1{font-size:min(10.7vw,16dvh);white-space:nowrap}
+.intro p{font-size:clamp(1rem,min(1.65vw,2.7dvh),1.65rem);max-width:17em;text-wrap:balance;line-height:1.25}
+.pair{min-height:0;gap:2vw}
+.pair a{display:grid;min-height:0;min-width:0;grid-template-rows:auto minmax(0,1fr) auto}
+.row{padding:1.25dvh 0;font-size:clamp(1.15rem,1.85vw,2rem)}
+.pair .frame{--paper:clamp(6px,1.3dvh,15px)}
+.pair .frame img{height:100%;aspect-ratio:auto}
+.pair small{margin-top:1.15dvh}
+h2{font-size:clamp(2.4rem,5vw,5rem);margin:2.5dvh 0 1.6dvh}
+main:has(.resume){display:grid;grid-template-columns:auto minmax(0,1fr);grid-template-rows:auto 1fr;align-items:start;gap:1.5rem 6vw;margin:0 auto;width:min(100%,120dvh);padding:2.5dvh 0}
+main:has(.resume) h2{margin:0;font-size:min(5vw,7dvh)}
+.resumeTools{grid-column:1;flex-direction:column;gap:16px;margin:0}
+.resume{grid-area:1/2/3/3;width:auto;height:100%;max-width:100%;min-height:0;box-shadow:none;display:flex;align-items:center;justify-content:center}
+.resume img{height:auto;width:auto;max-width:100%;max-height:100%;box-shadow:0 1px 12px #18162821}
+.filters{margin-bottom:1.5dvh;font-size:.94rem}
+.grid{--count:4;columns:var(--count);column-gap:2vw;padding:12px .5vw}
+.grid.engineering{grid-template-columns:repeat(var(--count),minmax(0,1fr))}
+.grid.birds{columns:3;max-width:1120px;margin:auto}
+.snapshot{padding:clamp(6px,.7vw,11px);margin:6px 1% 1.8vw}
+.snapshot:nth-child(3n+2){margin-top:1.2vw}
+.snapshot small{font-size:.9rem;gap:4px 8px;margin:9px 2px 2px;overflow-wrap:anywhere}
+.snapshot small span{font-size:.81rem}
+@media(min-width:1550px){.grid{--count:5}}
+@media(max-width:1050px){.grid{--count:3}}
+@media(max-width:730px){
+ header{height:auto;padding:10px 0;gap:9px;font-size:.875rem}
+ footer,.pair small{font-size:.8rem}
+ .grid{--count:2;column-gap:4vw;padding-inline:1vw}
+ .grid.birds{columns:2}
+ .snapshot small{font-size:.82rem}
+ .engineering .snapshot small{display:flex;flex-wrap:wrap}
+ .snapshot{margin-bottom:20px}
+}
+@media(max-aspect-ratio:1/1){
+ .intro{grid-template-columns:1fr;gap:1.7dvh;padding:2.6dvh 0}
+ h1{font-size:min(14vw,9dvh)}
+ .intro p{max-width:none;font-size:clamp(1rem,3.85vw,1.3rem)}
+ .pair{grid-template-columns:1fr;grid-template-rows:repeat(2,minmax(0,1fr));gap:2dvh}
+ main:has(.intro){width:min(100%,53dvh);padding-bottom:2dvh}
+ .row{padding:.6dvh 0}
+ main:has(.resume){grid-template-columns:1fr;grid-template-rows:auto auto minmax(0,1fr);gap:1.5dvh;width:min(100%,60dvh);padding:2dvh 0}
+ main:has(.resume) h2{font-size:min(9vw,5dvh)}
+ .resumeTools{flex-direction:row;font-size:.9rem}
+ .resume{grid-area:3/1;margin:0 auto}
+}
+@media(max-height:530px) and (orientation:landscape){
+ header{display:flex;height:36px;padding:0}header nav{gap:12px}
+ .intro{grid-template-columns:auto 1fr;padding:2dvh 0}
+ .intro p{font-size:.9rem}
+ .pair{grid-template-columns:1fr 1fr}
+ .pair small{display:none}
+ footer{padding:6px 0}
+}
 </style>
 <header><a href="#home">Home</a><nav><a href="#engineering">Engineering</a><a href="#photography">Photography</a><a href="#experience">Experience</a></nav><a href="#contact">Contact</a></header>
 <main></main>

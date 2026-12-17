@@ -4,7 +4,7 @@ const imagePath=file=>'images/'+(file.endsWith('.jpg')?file:file+'.webp')
 const frame=([file,title])=>'<span class="frame"><img src="'+imagePath(file)+'" alt="'+title+'"></span>'
 const printSizes=new ResizeObserver(entries=>{
  for(const {target} of entries){
-   const gap=Math.min(72,Math.max(32,innerWidth*.04))
+   const gap=Math.min(34,Math.max(20,innerWidth*.02))
    target.style.gridRowEnd='span '+Math.ceil((target.offsetHeight+gap)/4)
  }
 })
